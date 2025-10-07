@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Advocate Pallab Kumar Gorain — Portfolio</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-pbVd7X6r0Kf2aKjzXwFqg1u3mG8q1Qk6+eKXev5u2fVQ2X9r7fC5Z0Jp9lqZP8qF7v0qZf8hF8Xk3Q6r2g8U2w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Minimal custom styles (no Tailwind processing required) -->
+  <style>
+    :root{
+      --bg:#050505;            /* deep black */
+      --card:#0b0b0b;          /* slightly lighter card */
+      --muted:#94a3b8;         /* muted text */
+      --accent:#00ff7f;        /* neon green accent */
+      --accent-strong:#00e06a; /* slightly darker for buttons */
+      --glass: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.02);
+      --focus: 0 8px 24px rgba(0,255,127,0.06);
+    }
+
+    /* Custom keyframes for slow spin used by decorative icon */
+    @keyframes spin-slow {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(180deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Badges (since @apply isn't available) */
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.875rem;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(255,255,255,0.02));
+      border: 1px solid rgba(0,255,127,0.12);
+      color: var(--accent);
+      transition: background .18s, color .18s, transform .12s;
+    }
+    .badge:hover { background: var(--accent); color: #020202; transform: translateY(-2px); }
+
+    /* Timeline custom */
+    .timeline-container { position: relative; }
+    .timeline-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 2px;
+      background: rgba(255,255,255,0.06);
+      height: 100%;
+    }
+    .timeline-item { position: relative; padding: 1.25rem 0; }
+    .timeline-dot {
+      width: 14px; height:14px; border-radius:50%;
+      background: var(--accent); position: absolute; top: 1.25rem; z-index: 10;
+      box-shadow: 0 0 16px rgba(0,255,127,0.12);
+    }
+    /* layout for md+ */
+    @media(min-width:768px){
+      .timeline-item { width: 50%; }
+      .timeline-left{ left: 0; padding-right: 3rem; text-align: right; }
+      .timeline-right{ left: 50%; padding-left: 3rem; text-align: left; }
+      .timeline-left .timeline-dot { right: -6px; left: auto; }
+      .timeline-right .timeline-dot { left: -6px; }
+    }
+
+    /* Card / panel styling */
+    .panel {
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.03);
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    }
+
+    /* Navbar scrolled state */
+    .navbar-scrolled {
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.36));
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    }
+
+    /* Decorative rotating icon */
+    .spin-slow { animation: spin-slow 12s linear infinite; }
+
+    /* subtle focus outlines */
+    :focus { outline: 3px solid rgba(0,255,127,0.1); outline-offset: 3px; }
+
+    /* Improve contrast on small dividers */
+    .divider { height:1px; background: rgba(255,255,255,0.04); }
+
+    /* small helpers */
+    .glass-border { border: 1px solid rgba(255,255,255,0.03); }
+  </style>
+</head>
+
+<body class="bg-[color:var(--bg)] text-white antialiased font-sans" style="font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;">
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-3">
+        <div class="rounded-full w-10 h-10 flex items-center justify-center bg-[color:var(--glass)] glass-border">
+          <span class="text-[color:var(--accent)] font-mono font-extrabold">PKG</span>
+        </div>
+        <div class="hidden sm:block">
+          <div class="text-sm text-[color:var(--muted)]">Advocate</div>
+          <div class="text-base font-semibold text-white">Pallab Kumar Gorain</div>
+        </div>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="hidden md:flex items-center gap-8 text-sm">
+        <a href="#about" class="hover:text-[color:var(--accent)] transition">About</a>
+        <a href="#services" class="hover:text-[color:var(--accent)] transition">Practice Areas</a>
+        <a href="#interests" class="hover:text-[color:var(--accent)] transition">Legal Interests</a>
+        <a href="#experience" class="hover:text-[color:var(--accent)] transition">Academic Journey</a>
+        <button id="theme-toggle" aria-label="Toggle theme" class="ml-2 p-2 rounded-full hover:bg-[color:var(--glass)] transition">
+          <i id="theme-icon" class="fas fa-moon text-[color:var(--accent)]"></i>
+        </button>
+      </div>
+
+      <!-- Mobile controls -->
+      <div class="md:hidden flex items-center gap-3">
+        <button id="mobile-theme-toggle" class="p-2 rounded-full hover:bg-[color:var(--glass)]">
+          <i id="mobile-theme-icon" class="fas fa-moon text-[color:var(--accent)]"></i>
+        </button>
+        <button id="mobile-menu-button" aria-label="Open menu" class="p-2 rounded-full hover:bg-[color:var(--glass)]">
+          <i class="fas fa-bars text-white text-lg"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE SLIDE MENU -->
+  <div id="mobile-menu" class="fixed right-0 top-0 h-full w-72 transform translate-x-full transition-transform duration-300 z-50 panel px-6 py-8 md:hidden">
+    <button id="close-menu-button" class="absolute top-4 right-4 p-2 rounded-full hover:bg-[color:var(--glass)]">
+      <i class="fas fa-times"></i>
+    </button>
+    <nav class="mt-8 space-y-6 text-lg">
+      <a class="mobile-link block" href="#hero">Home</a>
+      <a class="mobile-link block" href="#about">About</a>
+      <a class="mobile-link block" href="#services">Practice Areas</a>
+      <a class="mobile-link block" href="#interests">Legal Interests</a>
+      <a class="mobile-link block" href="#experience">Academic Journey</a>
+      <a class="mobile-link block" href="#contact">Contact</a>
+    </nav>
+    <div class="mt-8">
+      <a href="mailto:pallabgorain50@gmail.com" class="text-[color:var(--accent)]">pallabgorain50@gmail.com</a>
+    </div>
+  </div>
+
+  <main class="pt-24">
+    <!-- HERO -->
+    <header id="hero" class="min-h-[70vh] flex items-center">
+      <div class="max-w-6xl mx-auto px-6 md:px-10 w-full">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+          <div class="space-y-6">
+            <p class="text-[color:var(--accent)] font-mono">Welcome • Namaste</p>
+            <h1 class="text-4xl md:text-6xl font-bold leading-tight">
+              Advocate <span class="text-[color:var(--accent)]">Pallab Kumar</span> Gorain
+            </h1>
+            <p class="text-[color:var(--muted)] max-w-xl">
+              A focused, modern legal practitioner-in-training combining academic rigour and courtroom experience. I emphasise integrity, clarity, and results-driven representation.
+            </p>
+
+            <div class="flex flex-wrap gap-4 mt-4">
+              <a href="#contact" class="inline-flex items-center gap-3 px-5 py-3 rounded-full font-semibold text-black bg-[color:var(--accent)] hover:bg-[color:var(--accent-strong)] shadow" title="Schedule consultation">Schedule Consultation</a>
+              <a href="Pallab_Gorain_Resume.pdf" download class="inline-flex items-center gap-3 px-5 py-3 rounded-full border border-white/6 text-white hover:bg-[color:var(--glass)]">Download Resume</a>
+            </div>
+
+            <div class="mt-6 flex items-center gap-4">
+              <div class="w-14 h-14 rounded-full overflow-hidden panel flex items-center justify-center">
+                <img src="https://via.placeholder.com/300x300?text=Portrait" alt="Pallab portrait" class="object-cover w-full h-full">
+              </div>
+              <div>
+                <div class="text-sm text-[color:var(--muted)]">Practising at</div>
+                <div class="font-semibold">Purulia District Court</div>
+                <div class="text-sm text-[color:var(--muted)]">West Bengal, India</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decorative / badge -->
+          <div class="flex items-center justify-center">
+            <div class="relative">
+              <div class="w-64 h-64 rounded-full panel flex items-center justify-center">
+                <i class="fas fa-balance-scale text-[color:var(--accent)] text-5xl spin-slow"></i>
+              </div>
+              <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 panel px-4 py-2 rounded-full text-sm bg-[color:var(--glass)]">
+                "Justice is duty — I serve with integrity."
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-16">
+      <div class="max-w-5xl mx-auto px-6 md:px-10">
+        <h2 class="text-3xl font-bold mb-6">About Me</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+          <div class="col-span-1">
+            <div class="panel p-4 rounded-lg">
+              <img src="https://via.placeholder.com/400x260?text=Lady+Justice" alt="Lady Justice" class="rounded-md w-full h-auto object-cover">
+              <blockquote class="mt-4 italic text-[color:var(--muted)] border-l-2 border-[color:var(--accent)] pl-3">"Justice is not a service—it's a duty. And I'm here to serve."</blockquote>
+            </div>
+          </div>
+
+          <div class="md:col-span-2 space-y-4">
+            <p class="text-[color:var(--muted)]">I am Pallab Kumar Gorain — a committed law student (B.A.LL.B.) at Imamul Hai Khan Law College, Bokaro, actively practising at Purulia District Court. I focus on courtroom practice, legal research, and drafting, guided by constitutional values and client-centred representation.</p>
+            <p class="text-[color:var(--muted)]">My approach balances meticulous preparation with empathetic client communication. I continuously pursue advanced legal training and practical exposure to serve with professionalism.</p>
+
+            <div>
+              <h3 class="text-xl font-semibold mb-3">Core Focus Areas</h3>
+              <div class="flex flex-wrap gap-3">
+                <span class="badge">Constitutional Law</span>
+                <span class="badge">Criminal Procedure</span>
+                <span class="badge">Family Law</span>
+                <span class="badge">Legal Drafting</span>
+                <span class="badge">Case Research</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE AREAS -->
+    <section id="services" class="py-16 bg-[color:var(--glass-2)]">
+      <div class="max-w-6xl mx-auto px-6 md:px-10">
+        <h2 class="text-3xl font-bold text-center mb-6">Practice Areas</h2>
+        <p class="text-center text-[color:var(--muted)] max-w-2xl mx-auto mb-8">Practical litigation experience complemented by academic research — clear, focused, and client-first.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="panel p-6">
+            <i class="fas fa-gavel text-[color:var(--accent)] text-2xl mb-3"></i>
+            <h3 class="font-semibold mb-2">Criminal Law</h3>
+            <p class="text-[color:var(--muted)]">FIRs, bail, sentencing, and IPC matters with hands-on court experience.</p>
+          </div>
+
+          <div class="panel p-6">
+            <i class="fas fa-users text-[color:var(--accent)] text-2xl mb-3"></i>
+            <h3 class="font-semibold mb-2">Family Law</h3>
+            <p class="text-[color:var(--muted)]">Divorce, maintenance, domestic disputes, and guardianship issues.</p>
+          </div>
+
+          <div class="panel p-6">
+            <i class="fas fa-scroll text-[color:var(--accent)] text-2xl mb-3"></i>
+            <h3 class="font-semibold mb-2">Constitutional & Public Interest</h3>
+            <p class="text-[color:var(--muted)]">Article 21 issues, PILs and rights-based litigation.</p>
+          </div>
+
+          <div class="panel p-6">
+            <i class="fas fa-house text-[color:var(--accent)] text-2xl mb-3"></i>
+            <h3 class="font-semibold mb-2">Property & Documentation</h3>
+            <p class="text-[color:var(--muted)]">Registration, mutation, title disputes, and conveyancing.</p>
+          </div>
+
+          <div class="panel p-6">
+            <i class="fas fa-file-alt text-[color:var(--accent)] text-2xl mb-3"></i>
+            <h3 class="font-semibold mb-2">Legal Drafting</h3>
+            <p class="text-[color:var(--muted)]">Pleadings, notices and precise legal documentation.</p>
+          </div>
+
+          <div class="panel p-6">
+            <i class="fas fa-book-open text-[color:var(--accent)] text-2xl mb-3"></i>
+            <h3 class="font-semibold mb-2">Research</h3>
+            <p class="text-[color:var(--muted)]">Case law research using SCC Online, Indian Kanoon and legal databases.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEGAL INTERESTS -->
+    <section id="interests" class="py-16">
+      <div class="max-w-5xl mx-auto px-6 md:px-10">
+        <h2 class="text-3xl font-bold mb-6">Legal Interests</h2>
+        <p class="text-[color:var(--muted)] mb-6">I pursue topics that strengthen public interest, procedural fairness, and constitutional protections.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="panel p-6">
+            <h4 class="font-semibold mb-2">Public Law</h4>
+            <p class="text-[color:var(--muted)]">PILs, administrative law, and state accountability.</p>
+          </div>
+          <div class="panel p-6">
+            <h4 class="font-semibold mb-2">Criminal Justice Reform</h4>
+            <p class="text-[color:var(--muted)]">Due process, sentencing reform, and rights of the accused.</p>
+          </div>
+          <div class="panel p-6">
+            <h4 class="font-semibold mb-2">Family & Social Justice</h4>
+            <p class="text-[color:var(--muted)]">Protecting vulnerable parties and equitable remedies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMIC JOURNEY / TIMELINE -->
+    <section id="experience" class="py-16 bg-[color:var(--glass-2)]">
+      <div class="max-w-4xl mx-auto px-6 md:px-10">
+        <h2 class="text-3xl font-bold text-center mb-8">Academic Journey & Court Practice</h2>
+
+        <div class="timeline-container relative">
+          <div class="timeline-line hidden md:block"></div>
+
+          <div class="timeline-item timeline-left relative">
+            <div class="timeline-dot"></div>
+            <div class="panel p-4 md:max-w-[80%] md:ml-auto">
+              <div class="text-[color:var(--accent)] font-mono mb-1">2021</div>
+              <h3 class="font-semibold">Enrollment - B.A.LL.B.</h3>
+              <p class="text-[color:var(--muted)]">Started integrated law degree at Imamul Hai Khan Law College, Bokaro.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item timeline-right relative">
+            <div class="timeline-dot"></div>
+            <div class="panel p-4 md:max-w-[80%]">
+              <div class="text-[color:var(--accent)] font-mono mb-1">2022</div>
+              <h3 class="font-semibold">Court Practice Begins</h3>
+              <p class="text-[color:var(--muted)]">Gained hands-on experience at Purulia District Court.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item timeline-left relative">
+            <div class="timeline-dot"></div>
+            <div class="panel p-4 md:max-w-[80%] md:ml-auto">
+              <div class="text-[color:var(--accent)] font-mono mb-1">2023</div>
+              <h3 class="font-semibold">Research & Documentation</h3>
+              <p class="text-[color:var(--muted)]">Enhanced case law research and drafting skills.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item timeline-right relative">
+            <div class="timeline-dot"></div>
+            <div class="panel p-4 md:max-w-[80%]">
+              <div class="text-[color:var(--accent)] font-mono mb-1">2024</div>
+              <h3 class="font-semibold">Advanced Legal Training</h3>
+              <p class="text-[color:var(--muted)]">Focused on constitutional law, criminal procedures and family law.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item timeline-left relative">
+            <div class="timeline-dot"></div>
+            <div class="panel p-4 md:max-w-[80%] md:ml-auto">
+              <div class="text-[color:var(--accent)] font-mono mb-1">2025</div>
+              <h3 class="font-semibold">Preparing Practice</h3>
+              <p class="text-[color:var(--muted)]">Building foundation for sustained legal practice and public service.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="panel p-5">
+            <p class="italic text-[color:var(--muted)]">"Pallab's dedication... is impressive."</p>
+            <p class="font-semibold mt-3">Senior Advocate M. Sharma</p>
+            <p class="text-sm text-[color:var(--muted)]">Mentor at Purulia Court</p>
+          </div>
+          <div class="panel p-5">
+            <p class="italic text-[color:var(--muted)]">"His research skills... are exceptional."</p>
+            <p class="font-semibold mt-3">Prof. R. Das</p>
+            <p class="text-sm text-[color:var(--muted)]">Imamul Hai Khan Law College</p>
+          </div>
+          <div class="panel p-5">
+            <p class="italic text-[color:var(--muted)]">"Pallab combines academic knowledge with practical insight."</p>
+            <p class="font-semibold mt-3">A. Sengupta</p>
+            <p class="text-sm text-[color:var(--muted)]">Court Clerk, Purulia District Court</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-16">
+      <div class="max-w-3xl mx-auto px-6 md:px-10">
+        <h2 class="text-3xl font-bold mb-4">Contact & Appointment</h2>
+        <p class="text-[color:var(--muted)] mb-6">If you need assistance, please request an appointment or use the WhatsApp link for quick enquiries.</p>
+
+        <div class="panel p-6">
+          <form action="https://formspree.io/f/placeholder" method="POST" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <label class="block">
+                <div class="text-sm mb-1">Full name *</div>
+                <input name="name" required class="w-full p-3 bg-transparent border border-white/6 rounded" />
+              </label>
+              <label class="block">
+                <div class="text-sm mb-1">Email *</div>
+                <input type="email" name="email" required class="w-full p-3 bg-transparent border border-white/6 rounded" />
+              </label>
+            </div>
+
+            <label class="block">
+              <div class="text-sm mb-1">Phone *</div>
+              <input type="tel" name="phone" required class="w-full p-3 bg-transparent border border-white/6 rounded" value="+91-8145760110" />
+            </label>
+
+            <label class="block">
+              <div class="text-sm mb-1">Brief description *</div>
+              <textarea name="message" rows="5" required class="w-full p-3 bg-transparent border border-white/6 rounded"></textarea>
+            </label>
+
+            <button type="submit" class="w-full inline-flex justify-center items-center gap-3 px-4 py-3 bg-[color:var(--accent)] text-black font-semibold rounded hover:bg-[color:var(--accent-strong)] shadow" aria-label="Send appointment request">
+              Send Appointment Request
+            </button>
+          </form>
+
+          <div class="divider my-6"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h4 class="font-semibold">Working Office</h4>
+              <p class="text-[color:var(--muted)]">Purulia District Court</p>
+              <p class="text-[color:var(--muted)]">Purulia, West Bengal</p>
+            </div>
+            <div>
+              <h4 class="font-semibold">Contact</h4>
+              <a href="mailto:pallabgorain50@gmail.com" class="text-[color:var(--accent)]">pallabgorain50@gmail.com</a>
+              <div class="mt-3">
+                <a class="inline-flex items-center gap-2 text-[color:var(--accent)]" target="_blank" rel="noopener" href="https://wa.me/qr/SOTWGEYA74EMM1">
+                  <i class="fab fa-whatsapp"></i><span>Chat on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 text-sm text-[color:var(--muted)]">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-t border-white/6 pt-6">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center bg-[color:var(--glass)]">
+              <span class="text-[color:var(--accent)] font-mono">PKG</span>
+            </div>
+            <div>
+              <div class="font-semibold text-white">Pallab Kumar Gorain</div>
+              <div class="text-[color:var(--muted)]">Law student & court practitioner</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-semibold text-white mb-2">Quick Links</div>
+          <div class="flex flex-col gap-2">
+            <a href="#about" class="hover:text-[color:var(--accent)]">About</a>
+            <a href="#services" class="hover:text-[color:var(--accent)]">Practice Areas</a>
+            <a href="#experience" class="hover:text-[color:var(--accent)]">Academic Journey</a>
+            <a href="#contact" class="hover:text-[color:var(--accent)]">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-semibold text-white mb-2">Contact Info</div>
+          <div class="flex flex-col gap-2 text-[color:var(--muted)]">
+            <div><i class="fas fa-map-marker-alt mr-2"></i>Purulia Court, West Bengal</div>
+            <div><i class="fas fa-phone mr-2"></i>+91-8145760110</div>
+            <div><i class="fas fa-envelope mr-2"></i>pallabgorain50@gmail.com</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center text-[color:var(--muted)] mt-6">
+        &copy; 2025 Pallab Kumar Gorain. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactivity -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const htmlEl = document.documentElement;
+      const navbar = document.getElementById('navbar');
+      const themeToggle = document.getElementById('theme-toggle');
+      const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const mobileThemeIcon = document.getElementById('mobile-theme-icon');
+
+      // Mobile menu
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const closeMenuButton = document.getElementById('close-menu-button');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      // Initialize theme (persist in localStorage)
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const stored = localStorage.getItem('pkg_theme');
+      const isDark = stored ? stored === 'dark' : prefersDark;
+
+      function applyTheme(dark) {
+        if (dark) {
+          htmlEl.style.background = 'var(--bg)';
+          document.body.classList.add('dark-mode');
+          themeIcon.classList.remove('fa-sun'); themeIcon.classList.add('fa-moon');
+          mobileThemeIcon.classList.remove('fa-sun'); mobileThemeIcon.classList.add('fa-moon');
+        } else {
+          htmlEl.style.background = '#f8fafc';
+          document.body.classList.remove('dark-mode');
+          themeIcon.classList.remove('fa-moon'); themeIcon.classList.add('fa-sun');
+          mobileThemeIcon.classList.remove('fa-moon'); mobileThemeIcon.classList.add('fa-sun');
+        }
+      }
+
+      applyTheme(isDark);
+
+      function toggleTheme() {
+        const currentDark = document.body.classList.contains('dark-mode');
+        applyTheme(!currentDark);
+        localStorage.setItem('pkg_theme', !currentDark ? 'dark' : 'light');
+      }
+
+      themeToggle && themeToggle.addEventListener('click', toggleTheme);
+      mobileThemeToggle && mobileThemeToggle.addEventListener('click', toggleTheme);
+
+      // Navbar dynamic on scroll
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) navbar.classList.add('navbar-scrolled');
+        else navbar.classList.remove('navbar-scrolled');
+      });
+
+      // Mobile menu open/close
+      mobileMenuButton && mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.remove('translate-x-full');
+        mobileMenu.style.transform = 'translateX(0)';
+        document.documentElement.style.overflow = 'hidden';
+      });
+      closeMenuButton && closeMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.add('translate-x-full');
+        mobileMenu.style.transform = '';
+        document.documentElement.style.overflow = '';
+      });
+      mobileLinks.forEach(link => link.addEventListener('click', () => {
+        mobileMenu.classList.add('translate-x-full');
+        document.documentElement.style.overflow = '';
+      }));
+
+      // Smooth scroll focus management for accessibility
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href').slice(1);
+          const target = document.getElementById(targetId);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Put focus for keyboard users
+            setTimeout(() => target.setAttribute('tabindex', '-1'), 400);
+            setTimeout(() => target.focus(), 600);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
